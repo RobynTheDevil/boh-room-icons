@@ -198,7 +198,7 @@ namespace RoomIconsMod
 
         /// Holds the row at a fixed size on screen as the camera pulls back, clamped at 1 below the
         /// reference so zooming in lets the icons grow with the room. The reference is the one knob
-        /// for both when growth starts and how large it settles; see room-icons.md, "Zoom".
+        /// for both when growth starts and how large it settles; see proj-room-icons.md, "Zoom".
         public static float CurrentIconScale()
         {
             CamOperator cam = Watchman.Get<CamOperator>();
