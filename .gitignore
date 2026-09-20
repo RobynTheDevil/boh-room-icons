@@ -3,5 +3,5 @@ dll/
 obj/
 bin/
 
-# Your own game path, made by copying Directory.Build.props.example.
+# Your own game path, made by copying Directory.Build.props.template.
 Directory.Build.props

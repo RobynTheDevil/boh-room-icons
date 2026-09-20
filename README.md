@@ -27,7 +27,7 @@ You need the .NET SDK and a copy of the game, which supplies the assemblies the 
 compiles against. Harmony comes from NuGet or is provided in the distributed release (2.3.6).
 
 ```sh
-cp Directory.Build.props.example Directory.Build.props
+cp Directory.Build.props.template Directory.Build.props
 # edit Directory.Build.props to point BohManaged at your own install
 dotnet build -c Release
 ```
