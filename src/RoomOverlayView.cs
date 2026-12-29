@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using SecretHistories.Manifestations;
 using SecretHistories.Tokens.Payloads;
 using TMPro;
 using UnityEngine;
+using UnityEngine.TextCore;
 using UnityEngine.UI;
 
 namespace RoomIconsMod
@@ -279,10 +281,17 @@ namespace RoomIconsMod
             height = 0f;
 
             TMP_FontAsset font = _sharedFont;
-            if (font == null || font.faceInfo.pointSize <= 0)
+            if (font == null)
                 return false;
 
-            float unit = fontSize / font.faceInfo.pointSize * font.faceInfo.scale;
+            // By reflection: Unity 6 moved `faceInfo` and changed the type of `pointSize`, so a
+            // direct read binds the assembly to the Unity version it was built against.
+            FaceInfo face = (FaceInfo)typeof(TMP_FontAsset).GetProperty("faceInfo").GetValue(font);
+            float pointSize = Convert.ToSingle(typeof(FaceInfo).GetProperty("pointSize").GetValue(face));
+            if (pointSize <= 0f)
+                return false;
+
+            float unit = fontSize / pointSize * face.scale;
             float bold = font.boldSpacing / 100f * fontSize;
 
             foreach (char c in text)
@@ -293,7 +302,7 @@ namespace RoomIconsMod
                 width += ch.glyph.metrics.horizontalAdvance * unit + bold;
             }
 
-            height = (font.faceInfo.ascentLine - font.faceInfo.descentLine) * unit;
+            height = (face.ascentLine - face.descentLine) * unit;
             return width > 0f && height > 0f;
         }
 
