@@ -12,8 +12,8 @@
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
     <NoWarn>$(NoWarn);CS0436;MSB3277</NoWarn>
   </PropertyGroup>
 

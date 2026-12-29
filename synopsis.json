@@ -1,7 +1,7 @@
 {
     "name": "Room Icons",
     "author": "RobynTheDevil",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Draws each locked room's unlock requirements as aspect icons on the map.",
     "tags": [
         "Quality of Life"
