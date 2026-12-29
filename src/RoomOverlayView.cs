@@ -284,8 +284,8 @@ namespace RoomIconsMod
             if (font == null)
                 return false;
 
-            // By reflection: Unity 6 moved `faceInfo` and changed the type of `pointSize`, so a
-            // direct read binds the assembly to the Unity version it was built against.
+            // A direct read binds the assembly to one Unity version; see
+            // docs/room-icons/project.md, "Build".
             FaceInfo face = (FaceInfo)typeof(TMP_FontAsset).GetProperty("faceInfo").GetValue(font);
             float pointSize = Convert.ToSingle(typeof(FaceInfo).GetProperty("pointSize").GetValue(face));
             if (pointSize <= 0f)
